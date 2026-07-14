@@ -1,0 +1,11 @@
+# n8n Execution Log Visualizer
+
+> Paste or upload any n8n execution log and replay it on an n8n-style workflow canvas with node input/output inspection, timeline, and JSON explorer.
+
+## Pages
+
+- [Home](/): Load an n8n execution log and inspect it on the n8n-style canvas, timeline, and JSON views.
+- [Execution Archive](/archive): Browse archived n8n executions, workflows, and recent errors.
+- [Executions](/archive/executions): Full list of archived executions with filtering and search.
+- [Workflows](/archive/workflows): Aggregated workflow-level statistics across executions.
+- [Recent Errors](/archive/recent-errors): Latest failed executions across all workflows.
