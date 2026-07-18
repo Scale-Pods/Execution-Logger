@@ -4,6 +4,7 @@ import {
   List,
   GitBranch,
   AlertTriangle,
+  BarChart3,
   ArrowLeft,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ const NAV_ITEMS = [
   { to: "/archive/executions", label: "Executions", icon: List, exact: false },
   { to: "/archive/workflows", label: "Workflows", icon: GitBranch, exact: false },
   { to: "/archive/recent-errors", label: "Failed", icon: AlertTriangle, exact: false },
+  { to: "/analytics", label: "Analytics", icon: BarChart3, exact: false },
 ];
 
 export function ArchiveShell({ children }: { children: React.ReactNode }) {

@@ -8,7 +8,7 @@ import { archiveProxy } from "./archive-proxy.functions";
 // All requests are proxied through the `archiveProxy` server function so the
 // n8n webhook URLs never ship in the client bundle and every call requires
 // an unlocked site session (see src/lib/gate.functions.ts).
-type Scope = "list" | "detail" | "dash";
+type Scope = "list" | "detail" | "dash" | "analytics";
 
 async function requestJson<T>(
   scope: Scope,
@@ -56,6 +56,15 @@ export async function dashGet<T = unknown>(
   params?: Record<string, string | number | undefined>,
 ): Promise<T> {
   return requestJson<T>("dash", path, params);
+}
+
+// Analytics API. Separate webhook from the archive dashboard
+// (ANALYTICS_BASE -> .../webhook/wf-api-n8n-analytics).
+export async function analyticsGet<T = unknown>(
+  path: string,
+  params?: Record<string, string | number | undefined>,
+): Promise<T> {
+  return requestJson<T>("analytics", path, params);
 }
 
 // GET /api/dashboard/stats

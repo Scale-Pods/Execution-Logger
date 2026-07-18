@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-type Scope = "list" | "detail" | "dash";
+type Scope = "list" | "detail" | "dash" | "analytics";
 
 function baseFor(scope: Scope): string {
   const url =
@@ -8,7 +8,9 @@ function baseFor(scope: Scope): string {
       ? process.env.ARCHIVE_LIST_BASE
       : scope === "detail"
         ? process.env.ARCHIVE_DETAIL_BASE
-        : process.env.ARCHIVE_DASH_BASE;
+        : scope === "analytics"
+          ? process.env.ANALYTICS_BASE
+          : process.env.ARCHIVE_DASH_BASE;
   if (!url) throw new Error(`Archive base URL for scope "${scope}" is not set`);
   return url;
 }
@@ -20,7 +22,13 @@ export const archiveProxy = createServerFn({ method: "POST" })
       path: string;
       params?: Record<string, string | number | undefined>;
     }) => {
-      if (!data || (data.scope !== "list" && data.scope !== "detail" && data.scope !== "dash")) {
+      if (
+        !data ||
+        (data.scope !== "list" &&
+          data.scope !== "detail" &&
+          data.scope !== "dash" &&
+          data.scope !== "analytics")
+      ) {
         throw new Error("Invalid scope");
       }
       if (typeof data.path !== "string" || data.path.length > 512) {
